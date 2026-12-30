@@ -1,0 +1,26 @@
+name: Mise en ligne
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: mise-en-ligne
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer le site chez OVH
+        env:
+          SSHPASS: ${{ secrets.OVH_MOT_DE_PASSE }}
+          HOTE: ftp.cluster121.hosting.ovh.net
+          UTILISATEUR: loftcou
+          PORT: "22"
+          DOSSIER: www
+        run: bash .github/envoyer.sh
