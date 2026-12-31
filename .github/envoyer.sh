@@ -14,6 +14,7 @@ command -v sshpass >/dev/null || { sudo apt-get update -qq; sudo apt-get install
   echo "-mkdir img"
   echo "-mkdir font"
   for f in *; do [ "$f" = index.html ] || echo "put -r $f"; done
+  echo "put .htaccess"
   echo "put index.html index.nouveau.html"
   echo "-rm index.precedent.html"
   echo "-rename index.html index.precedent.html"
